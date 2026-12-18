@@ -18,10 +18,104 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+</head>
+<body>
+
+    <h1>Add Student</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        Name:
+        <input type="text" name="name" required>
+        <br><br>
+
+        Email:
+        <input type="email" name="email" required>
+        <br><br>
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
+
+<html>
+<head>
+    <title>Edit Student</title>
+</head>
+<body>
+
+    <h1>Edit Student</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        Name:
+        <input type="text" name="name" value="{{ student.name }}" required>
+        <br><br>
+
+        Email:
+        <input type="email" name="email" value="{{ student.email }}" required>
+        <br><br>
+
+        <button type="submit">Update Student</button>
+    </form>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
+
+<html>
+<head>
+    <title>Student Management System</title>
+</head>
+<body>
+
+    <h1>Student Management System</h1>
+
+    <h2>Student Records</h2>
+    <a href="/add/">Add New Student</a>
+    <br><br>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>
+                <a href="/edit/{{ student.id }}/">Edit</a> |
+                <a href="/delete/{{ student.id }}/" onclick="return confirm('Delete this student?');">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
+```
 
 
 
 ## OUTPUT
+<img width="1291" height="653" alt="image" src="https://github.com/user-attachments/assets/6312c2f2-4072-4c47-acd1-090e6bad674b" />
+
 
 
 
